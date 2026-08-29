@@ -18,6 +18,8 @@ Add `--json` to any command to get the resulting annotation back as JSON.
 | `/agentctl-remind` | `<when>` | A nudge |
 | `/agentctl-due` | `<when>` | When the work is due |
 | `/agentctl-done` | — | `--undo` reopens |
+| `/agentctl-hide` | — | Out of the default list; `--undo` unhides |
+| `/agentctl-delete` | — | Out of every list; `--undo` restores |
 
 ## CLI
 
@@ -30,10 +32,16 @@ agentctl flag   todo later           # --remove drops them
 agentctl remind 2h                   # --clear drops it
 agentctl due    "friday 17:00"       # --clear drops it
 agentctl done                        # --undo reopens
+agentctl hide                        # out of the default list  (--undo)
+agentctl delete                      # out of every list        (--undo)
 
 agentctl annotations                 # everything annotated
 agentctl annotations --due           # reminders that fired + anything overdue
 agentctl annotations --label RD-12345
+
+agentctl ls --hidden                 # the hidden view
+agentctl ls --deleted                # the deleted view
+agentctl ls --all                    # everything
 ```
 
 ## Time formats
@@ -74,7 +82,10 @@ Highlight a session in `agentctl -r`, then:
 | `t` | set a reminder |
 | `u` | set a due date |
 | `d` | toggle done |
-| `h` | show/hide done sessions |
+| `H` | show/hide done sessions |
+| `h` | hide this session |
+| `x` | delete this session (press twice to confirm) |
+| `v` | cycle view: normal → hidden → deleted |
 
 ## Exit codes
 

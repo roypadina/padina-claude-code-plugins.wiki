@@ -75,6 +75,25 @@ reminders that came due on *other* sessions.
 It prints a handful of lines, once per session start. If `agentctl` is not on `PATH` the hook is
 skipped entirely.
 
+## Hiding and deleting
+
+Two ways to get a session out of your way. **Neither touches the Claude Code transcript**, removes
+anything from `~/.claude`, or stops the session resuming if you address it by id — they are listing
+preferences stored alongside the other annotations.
+
+| | Where it still appears | Undo |
+|---|---|---|
+| **Hidden** | `agentctl ls --hidden`, `v` in the TUI, the GUI's view menu | `agentctl hide --undo` |
+| **Deleted** | `agentctl ls --deleted` only | `agentctl delete --undo` |
+
+Deleted outranks hidden — a session marked both shows only in the deleted view.
+
+In the TUI, `h` hides the highlighted session and `x` deletes it (twice, since it drops out of every
+view). In the GUI there are Hide and Delete buttons in the details pane, and a view menu in the
+toolbar.
+
+Claude will never hide or delete a session unless you ask it to.
+
 ## Where the data lives
 
 ```
