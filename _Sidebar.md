@@ -1,0 +1,11 @@
+### Padina plugins
+
+- **[Home](Home)**
+- [Installing and troubleshooting](Installing-and-troubleshooting)
+
+**Plugins**
+- [agentctl-sessions](agentctl-sessions)
+  - [Command reference](agentctl-sessions-command-reference)
+- [heeng-keyboard-translator](heeng-keyboard-translator)
+
+[Repository](https://github.com/roypadina/padina-claude-code-plugins)
