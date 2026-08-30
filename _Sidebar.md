@@ -4,6 +4,7 @@
 - [Installing and troubleshooting](Installing-and-troubleshooting)
 
 **Plugins**
+- [cmux-control](cmux-control)
 - [agentctl-sessions](agentctl-sessions)
   - [Command reference](agentctl-sessions-command-reference)
 - [heeng-keyboard-translator](heeng-keyboard-translator)
