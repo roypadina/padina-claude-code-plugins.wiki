@@ -29,14 +29,16 @@ This plugin analyses **each word independently**, so all three cases work:
 ## How a word is judged
 
 For each token the translator computes both readings — as-if-English-typed-in-Hebrew and the
-reverse — and scores them against bundled common-word sets (~120 Hebrew, ~110 English, weighted
+reverse — and scores them against bundled common-word sets (140 Hebrew, 123 English, weighted
 toward everyday and developer vocabulary).
 
 - **High confidence** — the original, or exactly one translation, is a real word. It picks that one.
 - **Low confidence** — neither reading is a known word. It leaves the token alone and reports both
   candidates so you can decide.
 
-Tokens of two characters or fewer are too ambiguous to call and are always left alone.
+Tokens of two characters or fewer are too ambiguous to call. The script still scores them and
+returns them at `confidence: low` with the original kept — skipping them is a rule in the skill, not
+a filter in `translate.py`.
 
 ## What it will not do
 

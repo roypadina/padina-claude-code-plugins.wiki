@@ -1,8 +1,9 @@
 # Padina Claude Code plugins
 
-[Claude Code](https://claude.com/claude-code) plugins: one that tells you when a run finished in the
-cmux terminal, one that gives your sessions a memory of themselves, one that repairs Hebrew/English
-layout typos.
+A [Claude Code](https://claude.com/claude-code) plugin marketplace. Five plugins so far: one that
+tells you when a run finished in the cmux terminal, one that gives your sessions a memory of
+themselves, one that repairs Hebrew/English layout typos, one that teaches Claude the Espanso
+text-expander CLI, one that researches recipes with parallel subagents.
 
 ```
 /plugin marketplace add roypadina/padina-claude-code-plugins
@@ -13,6 +14,8 @@ layout typos.
 | **[cmux-control](cmux-control)** | Notifies the cmux sidebar when a turn or a subagent finishes, with a line about what happened — plus session recovery and a skill that knows the cmux CLI | macOS and the [cmux](https://cmux.com) app |
 | **[agentctl-sessions](agentctl-sessions)** | Names, labels, notes, flags, reminders and due dates on your sessions — Claude fills most of it in itself | the [`agentctl`](https://github.com/roypadina/agentctl) CLI |
 | **[heeng-keyboard-translator](heeng-keyboard-translator)** | Fixes text typed with the wrong keyboard layout (`akuo` → `שלום`), per word | Python 3 |
+| **[espanso-control](espanso-control)** | Teaches Claude the Espanso CLI and match YAML, plus `/espanso-doctor` — a read-only six-check preflight for the ways Espanso fails silently | macOS and [Espanso](https://espanso.org) |
+| **[recipe-research](recipe-research)** | Researches a dish with three parallel subagents and synthesizes a restaurant-level recipe into a linked note tree | nothing (Obsidian optional) |
 
 ## Installing
 
@@ -20,6 +23,8 @@ layout typos.
 /plugin install cmux-control@padina
 /plugin install agentctl-sessions@padina
 /plugin install heeng-keyboard-translator@padina
+/plugin install espanso-control@padina
+/plugin install recipe-research@padina
 ```
 
 `padina` is the marketplace name — it comes from `.claude-plugin/marketplace.json` in the repo, and
@@ -36,7 +41,9 @@ A Claude Code plugin is a directory that can bundle any of:
 - **hooks/** — scripts fired on session lifecycle events (`SessionStart`, `Stop`, `PreToolUse`, …)
 - **agents/** — specialised subagents
 
-Every plugin here uses skills. `agentctl-sessions` and `cmux-control` add commands and hooks on top.
+Every plugin here uses skills. `agentctl-sessions` and `cmux-control` add commands and hooks on top;
+`espanso-control` and `recipe-research` add commands. None of them bundle an agent definition —
+`recipe-research` fans out ordinary general-purpose subagents at runtime instead.
 
 ## Contributing
 

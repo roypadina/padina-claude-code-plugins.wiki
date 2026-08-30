@@ -13,12 +13,17 @@ This plugin closes that gap, and teaches Claude the cmux CLI properly on top.
 /plugin install cmux-control@padina
 ```
 
-**Requires** macOS, the cmux app with its CLI on `PATH`
-(`/Applications/cmux.app/Contents/Resources/bin/cmux`), and `jq` for the hooks. Python 3 is needed
-for `/cmux-sessions` only.
+**Requires** macOS and the cmux app with its CLI on `PATH`
+(`/Applications/cmux.app/Contents/Resources/bin/cmux`). Everything else degrades rather than breaks:
 
-Every hook is guarded on `command -v cmux`. Outside cmux, or without the CLI, they exit 0 without a
-sound — no errors, no output, nothing in your transcript.
+| | |
+|---|---|
+| `jq` | Strongly recommended. Without it the notifications lose their body text and the subtitle falls back to `$PWD` instead of the payload's `cwd`. |
+| `git` | Not required. Outside a repo the subtitle is just the directory's own name. |
+| Python 3 | `/cmux-sessions` only. Nothing else uses it. |
+
+Both hooks are guarded on `command -v cmux` **and** on `CMUX_WORKSPACE_ID` being set. Outside cmux,
+or without the CLI, they exit 0 without a sound — no errors, no output, nothing in your transcript.
 
 ## What you get
 
@@ -115,8 +120,10 @@ Claude follows guidance well but not perfectly. If you want the pill gone:
 cmux clear-progress && cmux clear-status cmux_control
 ```
 
-The plugin writes to the status key **`cmux_control`** and never touches `claude_code` — cmux's own
-Claude wrapper owns that key and writing to it would stomp the app's own state.
+When Claude does write a pill, the skill tells it to use the status key **`cmux_control`** and never
+`claude_code` — cmux's own Claude wrapper owns that key and writing to it would stomp the app's own
+state. No script in this plugin ever calls `set-status` or `set-progress`: every pill you see came
+from Claude following the skill, which is why this is listed as guidance and not as a feature.
 
 ## `/cmux-sessions`
 
