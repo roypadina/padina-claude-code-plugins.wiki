@@ -7,6 +7,7 @@
 - [cmux-control](cmux-control)
 - [agentctl-sessions](agentctl-sessions)
   - [Command reference](agentctl-sessions-command-reference)
+- [session-management](session-management)
 - [heeng-keyboard-translator](heeng-keyboard-translator)
 - [espanso-control](espanso-control)
 - [recipe-research](recipe-research)
