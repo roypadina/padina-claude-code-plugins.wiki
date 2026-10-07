@@ -12,5 +12,6 @@
 - [heeng-keyboard-translator](heeng-keyboard-translator)
 - [espanso-control](espanso-control)
 - [recipe-research](recipe-research)
+- [maccyplus-clipboard](maccyplus-clipboard)
 
 [Repository](https://github.com/roypadina/padina-claude-code-plugins)

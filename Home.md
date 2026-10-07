@@ -1,10 +1,11 @@
 # Padina Claude Code plugins
 
-A [Claude Code](https://claude.com/claude-code) plugin marketplace. Seven plugins so far: one that
+A [Claude Code](https://claude.com/claude-code) plugin marketplace. Eight plugins so far: one that
 tells you when a run finished in the cmux terminal, one that gives your sessions a memory of
 themselves, one that recaps and closes out sessions so nothing falls through the cracks, one that
 runs the release checklist for my Mac apps, one that repairs Hebrew/English layout typos, one that
-teaches Claude the Espanso text-expander CLI, one that researches recipes with parallel subagents.
+teaches Claude the Espanso text-expander CLI, one that researches recipes with parallel subagents,
+one that hands you values through your MaccyPlus clipboard history, labelled by session.
 
 ```
 /plugin marketplace add roypadina/padina-claude-code-plugins
@@ -19,6 +20,7 @@ teaches Claude the Espanso text-expander CLI, one that researches recipes with p
 | **[heeng-keyboard-translator](heeng-keyboard-translator)** | Fixes text typed with the wrong keyboard layout (`akuo` → `שלום`), per word | Python 3 |
 | **[espanso-control](espanso-control)** | Teaches Claude the Espanso CLI and match YAML, plus `/espanso-doctor` — a read-only six-check preflight for the ways Espanso fails silently | macOS and [Espanso](https://espanso.org) |
 | **[recipe-research](recipe-research)** | Researches a dish with three parallel subagents and synthesizes a restaurant-level recipe into a linked note tree | nothing (Obsidian optional) |
+| **[maccyplus-clipboard](maccyplus-clipboard)** | Claude leaves SQL queries and commands in your MaccyPlus clipboard history, labelled by session, with a note on where to run them | MaccyPlus 2.8.0+ |
 
 ## Installing
 
@@ -30,6 +32,7 @@ teaches Claude the Espanso text-expander CLI, one that researches recipes with p
 /plugin install heeng-keyboard-translator@padina
 /plugin install espanso-control@padina
 /plugin install recipe-research@padina
+/plugin install maccyplus-clipboard@padina
 ```
 
 `padina` is the marketplace name — it comes from `.claude-plugin/marketplace.json` in the repo, and
