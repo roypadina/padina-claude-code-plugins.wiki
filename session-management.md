@@ -27,7 +27,7 @@ stop that closes the session when you say `close`.
 | Command | When | What it does |
 |---|---|---|
 | `/session-recap [focus]` | Mid-session | Where are we, what is in flight and where, what you owe, and whether to `/compact` |
-| `/finish-session [close \| force \| notes]` | Before you stop | Every open, un-done, un-cleaned or owed item, with a proposed action each — then `close` closes the session |
+| `/finish-session [cleanup] [close] [force] [notes]` | Before you stop | Every open, un-done, un-cleaned or owed item, with a proposed action each — then `close` closes the session |
 
 Plain slash commands plus a few scripts, and one hook: a `UserPromptSubmit` hook that, when your
 whole reply is a close (`close`, `close it`, `1,3 then close` — not `close the PR`), hands Claude
@@ -138,7 +138,10 @@ PR` is an ordinary request, and a bare `close` anywhere else gets a yes/no quest
 3. Closes this cmux pane (or the workspace, if this pane is its only one) — the last thing it does,
    since it ends the session. Outside cmux it tells you to close the window yourself.
 
-`/finish-session close` reports and closes in one go, asking only about `!` items; `/finish-session force` (or
+`/finish-session cleanup` deletes this session's own leftovers without asking — temp files, test
+resources, merged local branches it created; never anything under `~/ClaudWork`, never what you'd
+need to resume the session. `/finish-session close` (alone or with `cleanup`) closes right after the
+report, but only if nothing else is open — otherwise it shows the report and waits. `/finish-session force` (or
 `-f`) skips the report and every check.
 
 **It never closes someone else's pane.** It finds its own pane by `$CMUX_SURFACE_ID` and then
