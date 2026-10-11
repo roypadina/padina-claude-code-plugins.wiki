@@ -17,8 +17,7 @@ Mac slept or the network/account changed, and a close-out before you stop that c
 
 **Requires** nothing. Used when present:
 
-- [`jq`](https://jqlang.org) — `/session-recap` reads the real context size from the session
-  transcript. Without it the size is an estimate, and labelled as one.
+- [`jq`](https://jqlang.org) — the close finds its own pane with it.
 - [`agentctl`](https://github.com/roypadina/agentctl) — the close marks the session done.
 - [cmux](https://cmux.com) — the close closes the pane the session runs in.
 
@@ -26,7 +25,7 @@ Mac slept or the network/account changed, and a close-out before you stop that c
 
 | Command | When | What it does |
 |---|---|---|
-| `/session-recap [focus]` | Mid-session | Where are we, what is in flight and where, what you owe, and whether to `/compact` |
+| `/session-recap [focus]` | Mid-session | Where are we, what is in flight and where, and what you owe |
 | `/resume-all [what happened]` | After sleep, a network change (Wi-Fi ⇄ LAN, VPN) or an account switch | Finds what the disruption stopped and restarts it exactly as it was — no plan changes — then carries on |
 | `/finish-session [cleanup] [close] [force] [notes]` | Before you stop | Every open, un-done, un-cleaned or owed item, with a proposed action each — then `close` closes the session |
 
@@ -65,9 +64,6 @@ Not planned:    descoped, deferred or rejected — things you might assume are h
 Waiting on:     blocked on something outside both of you, and since when
 You:            only what you alone can do, verb first
 
-Context: 132k / 200k (66%) → now
-/compact Keep: …; Drop: …
-
 → Next: <one concrete action>
 ```
 
@@ -78,34 +74,8 @@ Each item lands in exactly one group. A blocker that is *you* goes under **You**
 report-back file, if it has one), or another `session`. State is one of `running`,
 `finished — result not handled`, `blocked: <why>`, `unknown`.
 
-An optional focus argument narrows the middle groups; the header and the context verdict always
-appear.
-
-### The `/compact` verdict
-
-The recap measures the context instead of guessing it (`scripts/context.sh`). It reads the same `ctx` percentage and window
-your status line shows, when the status line saves them (one snippet, in the plugin README).
-Without that it falls back to the input and cache tokens of the last real main-thread assistant
-turn in the session transcript, and reports the window as unknown — the same model can run with a
-200k or a 1M window, so it never guesses one.
-
-| Context used | Verdict |
-|---|---|
-| under 50% | `no` |
-| 50–75% | `soon — at next break` |
-| 75% and over | `now` |
-| 200k or more, any window (or window unknown) | at least `soon` |
-| 400k or more, any window | `now` |
-
-Recall degrades long before a 1M window fills, hence the absolute caps. The verdict moves up a level
-when most of the context is stale bulk (file dumps, logs, finished sub-tasks), and it never says
-"compact" in the middle of a step that still needs details only the context holds —
-that becomes `now — right after <step>`.
-
-Claude cannot run `/compact`; only you can. So for `soon` and `now` the recap hands you one
-paste-ready line whose focus instructions keep everything in Running, Open, Waiting on and You —
-the goal, current step, decisions, paths, ids and PRs — and drop finished sub-tasks, file contents,
-logs and tool output.
+An optional focus argument narrows the middle groups; the header always
+appears.
 
 ## `/finish-session`
 

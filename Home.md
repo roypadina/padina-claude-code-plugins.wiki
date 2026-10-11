@@ -15,7 +15,7 @@ one that hands you values through your MaccyPlus clipboard history, labelled by 
 |---|---|---|
 | **[cmux-control](cmux-control)** | Notifies the cmux sidebar when a turn or a subagent finishes, with a line about what happened — plus session recovery and a skill that knows the cmux CLI | macOS and the [cmux](https://cmux.com) app |
 | **[agentctl-sessions](agentctl-sessions)** | Names, labels, notes, flags, reminders and due dates on your sessions — Claude fills most of it in itself | the [`agentctl`](https://github.com/roypadina/agentctl) CLI |
-| **[session-management](session-management)** | `/session-recap` mid-session (what's running and where, what you owe, a measured `/compact` verdict), `/finish-session` before you stop — then `close` closes the session | nothing (`jq`, `agentctl`, cmux used when present) |
+| **[session-management](session-management)** | `/session-recap` mid-session (what's running and where, what you owe), `/finish-session` before you stop — then `close` closes the session | nothing (`jq`, `agentctl`, cmux used when present) |
 | **[finalize-app-release](finalize-app-release)** | One skill that runs the release checklist for my Mac apps — version, CHANGELOG, README, wiki, Ko-fi, GitHub release, Homebrew tap, local install — with a state script that checks the tap and wiki really reached the server | macOS, `gh`, Homebrew |
 | **[heeng-keyboard-translator](heeng-keyboard-translator)** | Fixes text typed with the wrong keyboard layout (`akuo` → `שלום`), per word | Python 3 |
 | **[espanso-control](espanso-control)** | Teaches Claude the Espanso CLI and match YAML, plus `/espanso-doctor` — a read-only six-check preflight for the ways Espanso fails silently | macOS and [Espanso](https://espanso.org) |

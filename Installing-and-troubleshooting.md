@@ -103,10 +103,6 @@ to an informational line; the other five checks still run.
 `outputDir` defaults to `~/recipes`. Change it with `/plugin configure recipe-research`, and set
 `vaultMode=true` only if that folder is inside an Obsidian vault.
 
-**`/session-recap` labels its context line `(estimate)`.**
-It could not read the session transcript, or `jq` is missing. Install `jq` (`brew install jq`) for
-the measured size; the estimate is judged from the conversation length.
-
 **`/finish-session` behaves like an older version, or `close` does nothing.**
 You probably still have a personal copy in `~/.claude/commands/` with the same name. Remove it, or
 call the plugin's version by its full name: `/session-management:finish-session`.
