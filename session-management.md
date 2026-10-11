@@ -5,8 +5,8 @@ workspaces, PRs, tickets, temp files, a promise to reply to someone. Halfway thr
 of what is still running and what is waiting on you; at the end you close the window and something
 falls through the cracks.
 
-Two slash commands cover the life of a session: a recap in the middle, and a close-out before you
-stop that closes the session when you say `close`.
+Three slash commands cover the life of a session: a recap in the middle, a resume check after the
+Mac slept or the network/account changed, and a close-out before you stop that closes the session when you say `close`.
 
 ## Setup
 
@@ -27,6 +27,7 @@ stop that closes the session when you say `close`.
 | Command | When | What it does |
 |---|---|---|
 | `/session-recap [focus]` | Mid-session | Where are we, what is in flight and where, what you owe, and whether to `/compact` |
+| `/resume-all [what happened]` | After sleep, a network change (Wi-Fi ⇄ LAN, VPN) or an account switch | Finds what the disruption stopped and restarts it exactly as it was — no plan changes — then carries on |
 | `/finish-session [cleanup] [close] [force] [notes]` | Before you stop | Every open, un-done, un-cleaned or owed item, with a proposed action each — then `close` closes the session |
 
 Plain slash commands plus a few scripts, and one hook: a `UserPromptSubmit` hook that, when your
