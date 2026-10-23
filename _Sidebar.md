@@ -15,3 +15,5 @@
 - [maccyplus-clipboard](maccyplus-clipboard)
 
 [Repository](https://github.com/roypadina/padina-claude-code-plugins)
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/roypadina)

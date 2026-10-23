@@ -58,4 +58,10 @@ on top; `espanso-control` and `recipe-research` add commands. `session-managemen
 Each plugin is a self-contained directory with a `.claude-plugin/plugin.json`, a README, and an
 entry in `.claude-plugin/marketplace.json`. Issues and pull requests are welcome.
 
+## Support
+
+Free and open source, built in my spare time. If a plugin saves you time, a coffee keeps the next one coming.
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/roypadina)
+
 MIT © Roy Padina
