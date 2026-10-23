@@ -16,4 +16,6 @@
 
 [Repository](https://github.com/roypadina/padina-claude-code-plugins)
 
+[More Mac apps by Roy](https://apps.roypadina.synology.me/)
+
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/roypadina)
