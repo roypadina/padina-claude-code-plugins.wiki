@@ -13,6 +13,7 @@
 - [espanso-control](espanso-control)
 - [recipe-research](recipe-research)
 - [maccyplus-clipboard](maccyplus-clipboard)
+- [agents-session-hopper](agents-session-hopper)
 
 [Repository](https://github.com/roypadina/padina-claude-code-plugins)
 
