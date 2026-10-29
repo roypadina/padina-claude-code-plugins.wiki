@@ -14,6 +14,9 @@
 - [recipe-research](recipe-research)
 - [maccyplus-clipboard](maccyplus-clipboard)
 - [agents-session-hopper](agents-session-hopper)
+- [obsidian-vault-manager](obsidian-vault-manager)
+- [mac-design](mac-design)
+- [ghostex-control](ghostex-control)
 
 [Repository](https://github.com/roypadina/padina-claude-code-plugins)
 

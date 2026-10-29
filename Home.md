@@ -1,6 +1,6 @@
 # Padina Claude Code plugins
 
-A [Claude Code](https://claude.com/claude-code) plugin marketplace. Small plugins for a terminal-heavy Claude Code workflow: cmux integration, session memory, recaps and close-out, the release checklist for my Mac apps, Hebrew/English layout repair, Espanso control, recipe research with parallel subagents, and a MaccyPlus clipboard bridge.
+A [Claude Code](https://claude.com/claude-code) plugin marketplace. Small plugins for a terminal-heavy Claude Code workflow: cmux and Ghostex integration, session memory, recaps and close-out, the release checklist for my Mac apps, Hebrew/English layout repair, Espanso control, recipe research with parallel subagents, a MaccyPlus clipboard bridge, Obsidian vault structure, and native macOS UI/UX design rules.
 
 ```
 /plugin marketplace add roypadina/padina-claude-code-plugins
@@ -16,6 +16,10 @@ A [Claude Code](https://claude.com/claude-code) plugin marketplace. Small plugin
 | **[espanso-control](espanso-control)** | Teaches Claude the Espanso CLI and match YAML, plus `/espanso-doctor` — a read-only six-check preflight for the ways Espanso fails silently | macOS and [Espanso](https://espanso.org) |
 | **[recipe-research](recipe-research)** | Researches a dish with three parallel subagents and synthesizes a restaurant-level recipe into a linked note tree | nothing (Obsidian optional) |
 | **[maccyplus-clipboard](maccyplus-clipboard)** | Claude leaves SQL queries and commands in your MaccyPlus clipboard history, labelled by session, with a note on where to run them | MaccyPlus 2.8.0+ |
+| **[agents-session-hopper](agents-session-hopper)** | Claude steers AgentsSessionHopper: which account you are on, usage, switch, hold, and resume after a move | AgentsSessionHopper 0.1.8+ |
+| **[obsidian-vault-manager](obsidian-vault-manager)** | Keeps an Obsidian vault's structure under control: a structure note with a writers registry, a regenerable index, history-preserving moves, and reference fixes after a move | Python 3 and `grep` (git optional) |
+| **[mac-design](mac-design)** | Design, build and review native macOS UI (SwiftUI + AppKit) to Apple quality: 243 rules with IDs and version gates, plus a Review mode that returns one ranked fix list | nothing for the rules (`curl`, `jq`, `rg` for live checks and audits) |
+| **[ghostex-control](ghostex-control)** | Teaches Claude the Ghostex CLI — own session, new terminal and agent sessions, send, read, wait, close — safely, and answers Ghostex shortcut questions from the live hotkey list | macOS, [Ghostex](https://ghostex.dev), `jq` |
 
 ## Installing
 
