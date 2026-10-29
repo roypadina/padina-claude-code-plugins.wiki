@@ -67,6 +67,23 @@ commits in `~/.local/state/finalize-app-release/`. The next run prints `STAMP MA
 them changed, and Claude reports "already finalized" instead of reviewing again. Say `recheck` to
 force a full pass.
 
+## Plugin marketplace
+
+Run on this marketplace repo (anything with `.claude-plugin/marketplace.json`), the state script
+checks plugins instead of an app. One line per plugin:
+
+| Check | GAP when |
+|---|---|
+| Version bump | a commit changed the plugin after its last `plugin.json` bump (its `README.md` excepted) |
+| CHANGELOG | no `- <plugin> X.Y.Z:` line for the current version |
+| READMEs | no plugin `README.md`, no At a glance row or section in the root `README.md` |
+| Wiki | no `<plugin>.md` page, `Home.md` row or `_Sidebar.md` link; the wiki not pushed |
+| Installed | any Claude config dir (`FAR_CLAUDE_DIRS`) holds an older version |
+
+It also prints the site card's tagline and pitch, so Claude can check they still name the plugins.
+The checklist then covers the push and CI, `claude-plugin-all` update on every profile, and the
+setup inventory. No tag, release or tap: plugins ship by `git push`.
+
 ## New public app
 
 `references/new-public-app.md` covers the first publish: privacy triple check (denylist grep over
