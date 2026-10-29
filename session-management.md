@@ -20,6 +20,7 @@ Mac slept or the network/account changed, and a close-out before you stop that c
 - [`jq`](https://jqlang.org) — the close finds its own pane with it.
 - [`agentctl`](https://github.com/roypadina/agentctl) — the close marks the session done.
 - [cmux](https://cmux.com) — the close closes the pane the session runs in.
+- Ghostex — the close closes the Ghostex session it runs in (`ghostex kill`).
 
 ## What you get
 
@@ -106,8 +107,8 @@ PR` is an ordinary request, and a bare `close` anywhere else gets a yes/no quest
    server, monitor, loop), a lesson not yet saved, an unsent draft, uncommitted work in a worktree
    the session created. Unpushed commits stay on disk, so they don't block.
 2. `agentctl done` — skipped if `agentctl` is not installed.
-3. Closes this cmux pane (or the workspace, if this pane is its only one) — the last thing it does,
-   since it ends the session. Outside cmux it tells you to close the window yourself.
+3. Closes this cmux pane (or the workspace, if this pane is its only one), or this Ghostex session —
+   the last thing it does, since it ends the session. Elsewhere it tells you to close the window yourself.
 
 `/finish-session cleanup` deletes this session's own leftovers without asking — temp files, test
 resources, merged local branches it created; never anything under `~/ClaudWork`, never what you'd
@@ -122,6 +123,10 @@ variable leaked from another pane can't aim it elsewhere. It never trusts `$CMUX
 surface, and when anything is uncertain it closes nothing and says so. A pinned workspace is never
 unpinned or closed: if the session is its only pane, a fresh shell takes its place. Just before
 closing, it tells you exactly what it will close (`surface:N in workspace:M "<title>"`).
+
+In Ghostex it finds its session by `$GHOSTEX_SESSION_ID` and confirms it the same way: that
+session's `zmx run` process must sit on the session's own process chain, and the name must select
+exactly one listed session. Ghostex can bring a closed session back from its closed sessions.
 
 ## Uninstalling
 
