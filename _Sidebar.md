@@ -8,6 +8,7 @@
 - [agentctl-sessions](agentctl-sessions)
   - [Command reference](agentctl-sessions-command-reference)
 - [session-management](session-management)
+- [smart-compact](smart-compact)
 - [finalize-app-release](finalize-app-release)
 - [heeng-keyboard-translator](heeng-keyboard-translator)
 - [espanso-control](espanso-control)
