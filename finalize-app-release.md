@@ -38,6 +38,8 @@ lines in about ten seconds. It only reads (plus `git fetch --tags`).
 | Wiki | initialised on GitHub, cloned locally, committed, pushed, changed since the release |
 | Ko-fi (public repos) | README badge + `## Support`, `FUNDING.yml`, wiki sidebar/footer/Home, a Ko-fi link in the app source |
 | Local install | `/Applications` copy is the source version, not quarantined, one copy running from `/Applications` |
+| Screenshots | README, wiki and site images with transparent areas behind content (their text vanishes in GitHub dark mode); writes a dark preview to look at |
+| Demo | README demo GIF + `docs/demo/render.sh`, app source changed since the demo or the last finalize, site demo video in step with the GIF, orphan media in `docs/` and on the site |
 
 ## Step 2 — the checklist
 
@@ -46,7 +48,13 @@ the wiki describe what the app does *now*?
 
 1. **Code** — build and tests green, committed and pushed (PR + CI on protected repos).
 2. **Docs** — CHANGELOG entry (created once from past release notes if missing), README, wiki pages
-   and sidebar, other docs; stale version strings fixed.
+   and sidebar, other docs; stale version strings fixed; opaque screenshots.
+   **Demo** — a new app gets a short rendered demo (README GIF + site video, from the kit in
+   `references/demo-kit/`); a release that changes the UI it shows re-renders it; removed or replaced
+   media is deleted everywhere.
+   **Review gate** — before anything public, one fable reviewer checks the whole pass: correctness
+   against the code, the look of every new image (light, dark, site), security and privacy, links,
+   versions. Only its APPROVE unlocks the pushes.
 3. **Ko-fi** — README, `FUNDING.yml`, wiki, in-app About window and menu items (built from a reference
    for a new app; only verified for existing ones).
 4. **Release** — zip from the repo's own script, asset named like the cask URL, tag, `gh release`,
@@ -87,6 +95,6 @@ setup inventory. No tag, release or tap: plugins ship by `git push`.
 ## New public app
 
 `references/new-public-app.md` covers the first publish: privacy triple check (denylist grep over
-tree, history, wiki and binary; gitleaks; an independent reviewer agent; PNG metadata), history squash,
+tree, history, wiki and binary; gitleaks; the fable review gate over the full tree; PNG metadata), history squash,
 community files, CI and branch protection, repo metadata, icons, the About window with Ko-fi, the wiki
 (the first page has to be created in the web UI), and the first cask with its tap README row.
