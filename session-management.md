@@ -5,8 +5,9 @@ workspaces, PRs, tickets, temp files, a promise to reply to someone. Halfway thr
 of what is still running and what is waiting on you; at the end you close the window and something
 falls through the cracks.
 
-Three slash commands cover the life of a session: a recap in the middle, a resume check after the
-Mac slept or the network/account changed, and a close-out before you stop that closes the session when you say `close`.
+Four slash commands cover the life of a session: a recap in the middle, a pause before a reboot or
+sleep, a resume check after the Mac slept or the network/account changed, and a close-out before you
+stop that closes the session when you say `close`.
 
 ## Setup
 
@@ -27,6 +28,7 @@ Mac slept or the network/account changed, and a close-out before you stop that c
 | Command | When | What it does |
 |---|---|---|
 | `/session-recap [focus]` | Mid-session | Where are we, what is in flight and where, and what you owe |
+| `/session-pause [sleep] [now \| 3m]` | Before a reboot, shutdown or sleep | Brings every background agent, shell, Monitor, cron, loop and Workflow to a safe stop without losing work, records how to restart each, says when it is safe |
 | `/resume-all [what happened]` | After sleep, a network change (Wi-Fi ⇄ LAN, VPN) or an account switch | Finds what the disruption stopped and restarts it exactly as it was — no plan changes — then carries on |
 | `/finish-session [cleanup] [close] [force] [notes]` | Before you stop | Every open, un-done, un-cleaned or owed item, with a proposed action each — then `close` closes the session |
 
@@ -77,6 +79,31 @@ report-back file, if it has one), or another `session`. State is one of `running
 
 An optional focus argument narrows the middle groups; the header always
 appears.
+
+## `/session-pause`
+
+Run it before you reboot, shut down or close the lid. It finds everything the session has running
+and stops each item at a safe point:
+
+- **Unnamed background subagents** get a pause message. They read it after their current tool call,
+  stop there and reply with what is done, what was in progress and the exact next step.
+- **Named agents** (spawned with a name, or agent-team teammates) only read messages — even a
+  shutdown request — when their whole run ends. So they are stopped with `TaskStop` between tool
+  calls, or inside a call that is safe to cut (a read, test, build, sleep). A call that writes or
+  acts outward — push, deploy, publish, migration, API write — always finishes first.
+  `scripts/agent-state.sh` shows what each subagent is doing right now.
+- **Background shells and Monitors** are stopped (`sleep` keeps background shells running — they
+  freeze and continue on wake). **Crons and loops** are deleted, so nothing fires before the reboot.
+  **Workflow runs** are stopped; their finished steps stay cached.
+
+It waits at most the grace time (default 5 minutes, `now` = none, or e.g. `3m`), then writes
+`~/.claude/session-pause/<session id>.md` — every stopped item with how to restart it, and the resume
+command — and tells you when it is safe. A stopped subagent keeps its whole history and resumes with
+it. After the reboot: `cd <dir> && claude --resume <session id>`, then `/resume-all after pause`.
+`ls ~/.claude/session-pause/` lists every session still paused.
+
+Never press `x` on a subagent in `/tasks` before a reboot: that cancels it for good. `TaskStop`,
+which the command uses, keeps it resumable.
 
 ## `/finish-session`
 
