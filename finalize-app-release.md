@@ -39,6 +39,7 @@ lines in about ten seconds. It only reads (plus `git fetch --tags`).
 | Ko-fi (public repos) | README badge + `## Support`, `FUNDING.yml`, wiki sidebar/footer/Home, a Ko-fi link in the app source |
 | Local install | `/Applications` copy is the source version, not quarantined, one copy running from `/Applications` |
 | Screenshots | README, wiki and site images with transparent areas behind content (their text vanishes in GitHub dark mode); writes a dark preview to look at |
+| Sparkle | an app whose feed is the latest release's `appcast.xml` has that asset; an app with `SUPublicEDKey` has an EdDSA-signed top `appcast.xml` item |
 | Demo | README demo GIF + `docs/demo/render.sh`, app source changed since the demo or the last finalize, site demo video in step with the GIF, orphan media in `docs/` and on the site |
 
 ## Step 2 — the checklist
@@ -58,7 +59,9 @@ the wiki describe what the app does *now*?
 3. **Ko-fi** — README, `FUNDING.yml`, wiki, in-app About window and menu items (built from a reference
    for a new app; only verified for existing ones).
 4. **Release** — zip from the repo's own script, asset named like the cask URL, tag, `gh release`,
-   downloaded sha256 checked.
+   downloaded sha256 checked. Apps with **Sparkle in-app updates** also upload `appcast.xml` (or sign
+   their appcast item); the skill's § Sparkle updates holds the shared signing key rules and the recipe
+   for adding Sparkle to another app (cask gets `auto_updates true`).
 5. **Tap** — cask bumped, tap README row current, `brew style` clean, pushed over SSH and verified on
    the server.
 6. **Local install** — upgraded from the tap (or the app's own dev build where its permissions need
