@@ -65,7 +65,7 @@ mentioned at the start of your next session. Set expectations accordingly.
 
 ## The SessionStart hook
 
-One hook, running `agentctl hook session-start`, on `startup` and `resume`.
+A `SessionStart` hook, running `agentctl hook session-start`, on `startup` and `resume`.
 
 On a **named** session it hands Claude the name, labels, note and due state — so a resumed session
 knows what it is and what is overdue. On an **unnamed** one it asks Claude to name it once your
@@ -74,6 +74,22 @@ reminders that came due on *other* sessions.
 
 It prints a handful of lines, once per session start. If `agentctl` is not on `PATH` the hook is
 skipped entirely.
+
+## The UserPromptSubmit hook
+
+A second hook, running `agentctl hook user-prompt-submit` on every prompt (agentctl 0.14.0+).
+
+Other sessions can only @-address a session whose name you chose with `/rename`; the name Claude Code
+derives on its own is not shared. So until you rename the session, from your second prompt on (the
+first rarely makes the task clear) the hook asks Claude to propose one short kebab-case name — the
+subject plus a Jira key, PR number or role, e.g. `RD-14189-linear-history` or `pr-412-review` — set it
+with `agentctl name`, and end its reply with `Rename: /rename <name>`. Type that and the hook goes
+silent; it also copies your `/rename` name to agentctl, so there is one name everywhere.
+
+It reads Claude Code's own session record (`~/.claude/sessions/<pid>.json`) and makes no network or
+model call. Once the session is renamed it prints nothing at all. On Claude Code builds that record
+`/rename`, the SessionStart hook leaves its own naming nudge out. An `agentctl` older than 0.14.0
+does not know the command and the hook is skipped silently.
 
 ## Hiding and deleting
 
