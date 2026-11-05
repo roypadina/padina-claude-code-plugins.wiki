@@ -67,7 +67,8 @@ capped at 5 GB, oldest evicted first.
 ## Requirements
 
 Python 3 (standard library only). `pbcopy` for the clipboard (macOS); elsewhere the command
-gives you the file path to copy from.
+gives you the file path to copy from. With [MaccyPlus](https://github.com/roypadina/maccyplus)
+installed the prompt lands as a history row labelled with the session name.
 
 ## Notes
 
@@ -79,7 +80,11 @@ gives you the file path to copy from.
 ## How a compaction goes
 
 1. At a task boundary, run `/smart-compact` (add dials or must-keep text if you like).
-2. It shows the context fill, writes the handoff and says "copied to clipboard".
+2. It shows the context fill, writes the handoff and says "copied to clipboard as
+   `[<session name> · <session id prefix> · <HH:MM>]`". The prompt starts with that prefix, so
+   prompts from parallel sessions are easy to tell apart in clipboard history. The name is the
+   session's `/rename` name; a session without one gets a short name picked from its goal, plus a
+   `/rename` suggestion. Clipboard overwritten? Type the `! pbcopy < …` line it printed.
 3. Type `/compact `, paste (⌘V), press enter.
 4. The PreCompact hook backs up the session; Claude Code compacts.
 5. The SessionStart hook puts the handoff and the `search` hint in front of the model.
