@@ -21,7 +21,8 @@ stop that closes the session when you say `close`.
 - [`jq`](https://jqlang.org) — the close finds its own pane with it.
 - [`agentctl`](https://github.com/roypadina/agentctl) — the close marks the session done.
 - [cmux](https://cmux.com) — the close closes the pane the session runs in.
-- Ghostex — the close closes the Ghostex session it runs in (`ghostex kill`).
+- Ghostex — the close closes the Ghostex session it runs in (`ghostex kill`), unpinning it first:
+  a closed pinned session stays in its sidebar folder as a dead row (maddada/Ghostex#435).
 
 ## What you get
 
@@ -137,9 +138,11 @@ PR` is an ordinary request, and a bare `close` anywhere else gets a yes/no quest
 3. Closes this cmux pane (or the workspace, if this pane is its only one), or this Ghostex session —
    the last thing it does, since it ends the session. Elsewhere it tells you to close the window yourself.
 
-`/finish-session cleanup` deletes this session's own leftovers without asking — temp files, test
-resources, merged local branches it created; never anything under `~/ClaudWork`, never what you'd
-need to resume the session. `/finish-session close` (alone or with `cleanup`) closes right after the
+`/finish-session` does what it is sure of without asking: it deletes this session's own leftovers
+(temp files, test resources, merged local branches it created; never anything under `~/ClaudWork`,
+never what you'd need to resume the session) and saves lessons learned to memory. It asks only about
+the rest. Reply `ignore 2` and that item is never raised again (kept in
+`~/.claude/session-management/finish-ignore.md`). `/finish-session close` closes right after the
 report, but only if nothing else is open — otherwise it shows the report and waits. `/finish-session force` (or
 `-f`) skips the report and every check.
 
