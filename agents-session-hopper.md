@@ -30,6 +30,8 @@ CLAUDE_CONFIG_DIR=~/.claude-work claude plugin install agents-session-hopper@pad
 | "which account am I on?", "how much is left?" | `sessionhopper status` |
 | "switch account", "move to work" | `sessionhopper switch [work]`, then ends its turn so the move lands |
 | "move right now" | `sessionhopper switch --now` (only on an explicit ask) |
+| "cancel the move" | `sessionhopper switch --cancel` (drops the pending move; `hold on` keeps the engine from queuing it again) |
+| "can sessions on other accounts message each other" | `sessionhopper doctor` (cross-account messaging line); `sessionhopper profiles share <profile>` turns it on |
 | "stay on this account" | `sessionhopper hold on` (and says that past 100% this can bill paid usage) |
 | "show the switch log" | `sessionhopper log -n 20` |
 
