@@ -38,7 +38,7 @@ lines in about ten seconds. It only reads (plus `git fetch --tags`).
 | Wiki | initialised on GitHub, cloned locally, committed, pushed, changed since the release |
 | Ko-fi (public repos) | README badge + `## Support`, `FUNDING.yml`, wiki sidebar/footer/Home, a Ko-fi link in the app source |
 | Local install | `/Applications` copy is the source version (a Sparkle app: update it in the app), not quarantined, one copy running from `/Applications` |
-| Support popup | the in-app Ko-fi tip popup (`SupportPrompt*`) was touched when the version adds or changes features |
+| Support popup | lists the in-app Ko-fi tip popup (`SupportPrompt*`) as INFO, a reminder for the Opus review |
 | Screenshots | README, wiki and site images with transparent areas behind content (their text vanishes in GitHub dark mode); writes a dark preview to look at |
 | Sparkle | an app whose feed is the latest release's `appcast.xml` has that asset; an app with `SUPublicEDKey` has an EdDSA-signed top `appcast.xml` item |
 | Demo | README demo GIF + `docs/demo/render.sh`, app source changed since the demo or the last finalize, site demo video in step with the GIF, orphan media in `docs/` and on the site |
@@ -54,8 +54,9 @@ the wiki describe what the app does *now*?
    **Demo** — a new app gets a short rendered demo (README GIF + site video, from the kit in
    `references/demo-kit/`); a release that changes the UI it shows re-renders it; removed or replaced
    media is deleted everywhere.
-   **Support popup** — apps with the in-app Ko-fi tip popup get its text checked every version; a
-   release with new features names the headline one in it. The ask rules stay as designed.
+   **Support popup** — apps with the in-app Ko-fi tip popup: on every version one Opus reviewer asks
+   whether a change would bring in more tips. Any proposed change waits for your OK; `NO CHANGE` lets the
+   release continue.
    **Review gate** — before anything public, one fable reviewer checks the whole pass: correctness
    against the code, the look of every new image (light, dark, site), security and privacy, links,
    versions. Only its APPROVE unlocks the pushes.
