@@ -37,7 +37,8 @@ lines in about ten seconds. It only reads (plus `git fetch --tags`).
 | Docs | CHANGELOG / `appcast.xml` top entry, README brew install line, mentions of the previous version left in README, docs and wiki |
 | Wiki | initialised on GitHub, cloned locally, committed, pushed, changed since the release |
 | Ko-fi (public repos) | README badge + `## Support`, `FUNDING.yml`, wiki sidebar/footer/Home, a Ko-fi link in the app source |
-| Local install | `/Applications` copy is the source version, not quarantined, one copy running from `/Applications` |
+| Local install | `/Applications` copy is the source version (a Sparkle app: update it in the app), not quarantined, one copy running from `/Applications` |
+| Support popup | the in-app Ko-fi tip popup (`SupportPrompt*`) was touched when the version adds or changes features |
 | Screenshots | README, wiki and site images with transparent areas behind content (their text vanishes in GitHub dark mode); writes a dark preview to look at |
 | Sparkle | an app whose feed is the latest release's `appcast.xml` has that asset; an app with `SUPublicEDKey` has an EdDSA-signed top `appcast.xml` item |
 | Demo | README demo GIF + `docs/demo/render.sh`, app source changed since the demo or the last finalize, site demo video in step with the GIF, orphan media in `docs/` and on the site |
@@ -53,6 +54,8 @@ the wiki describe what the app does *now*?
    **Demo** — a new app gets a short rendered demo (README GIF + site video, from the kit in
    `references/demo-kit/`); a release that changes the UI it shows re-renders it; removed or replaced
    media is deleted everywhere.
+   **Support popup** — apps with the in-app Ko-fi tip popup get its text checked every version; a
+   release with new features names the headline one in it. The ask rules stay as designed.
    **Review gate** — before anything public, one fable reviewer checks the whole pass: correctness
    against the code, the look of every new image (light, dark, site), security and privacy, links,
    versions. Only its APPROVE unlocks the pushes.
@@ -64,8 +67,10 @@ the wiki describe what the app does *now*?
    for adding Sparkle to another app (cask gets `auto_updates true`).
 5. **Tap** — cask bumped, tap README row current, `brew style` clean, pushed over SSH and verified on
    the server.
-6. **Local install** — upgraded from the tap (or the app's own dev build where its permissions need
-   that), quarantine cleared, relaunched from `/Applications`, version checked.
+6. **Local install** — a Sparkle app updates itself: you click Check for Updates → Install Update, or
+   Claude runs the update with your OK (it quits and relaunches the app). Other apps are upgraded from
+   the tap (or the app's own dev build where its permissions need that), quarantine cleared, relaunched
+   from `/Applications`. Version checked either way.
 7. **Wrap-up** — memory note, temp-file cleanup (asks first), stamp, a report table.
 
 Public steps — push, tag, release, wiki, tap — run only when you asked for a release in that session.
