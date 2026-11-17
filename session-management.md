@@ -116,10 +116,18 @@ not yet saved to memory — and reports on one screen:
 ```
 Done:
 - ...
+Disk: <total> left by this session
+- <size>  <path>  keep|clean (<why>)
 Open:
 1. <item> → <proposed action>
 Run which? (all / 1,3 / none) — or "close" to close the session
 ```
+
+The `Disk:` block is always there: everything the session leaves on disk (work folder, downloads,
+build and package dirs), biggest first, each ≥ 10 MB with its size, ≥ 1 GB marked `⚠`. Notes,
+research data and scripts are `keep`. Regenerable data — build outputs, `node_modules` / `.venv`,
+caches, re-fetchable downloads, clones whose work is pushed — is `clean` and becomes an open item to
+delete; it is never deleted without your pick. `/session-recap` shows a one-line disk total too.
 
 It acts only on the items you pick, then reports each as done / skipped / failed. Message text
 (chat, email, comments) is drafted only for the items you pick, and sent only after you approve it.
