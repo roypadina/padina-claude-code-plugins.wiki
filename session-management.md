@@ -127,7 +127,8 @@ The `Disk:` block is always there: everything the session leaves on disk (work f
 build and package dirs), biggest first, each ≥ 10 MB with its size, ≥ 1 GB marked `⚠`. Notes,
 research data and scripts are `keep`. Regenerable data — build outputs, `node_modules` / `.venv`,
 caches, re-fetchable downloads, clones whose work is pushed — is `clean` and becomes an open item to
-delete; it is never deleted without your pick. `/session-recap` shows a one-line disk total too.
+delete; it is never deleted without your pick. Size never pauses work: while working, Claude notes each item ≥ 50 MB in a per-session
+ledger (`~/.claude/session-management/big-files/<session-id>.md`), and every ledger entry shows up here. `/session-recap` shows a one-line disk total too.
 
 It acts only on the items you pick, then reports each as done / skipped / failed. Message text
 (chat, email, comments) is drafted only for the items you pick, and sent only after you approve it.
