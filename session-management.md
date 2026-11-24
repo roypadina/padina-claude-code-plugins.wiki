@@ -28,7 +28,7 @@ stop that closes the session when you say `close`.
 
 | Command | When | What it does |
 |---|---|---|
-| `/session-recap [focus]` | Mid-session | Where are we, what is in flight and where, and what you owe |
+| `/session-recap [focus]` | Mid-session | Coming back cold: story so far, what is running, next steps, side findings, and every question waiting on you |
 | `/session-pause [sleep] [now \| 3m]` | Before a reboot, shutdown or sleep | Brings every background agent, shell, Monitor, cron, loop and Workflow to a safe stop without losing work, records how to restart each, says when it is safe |
 | `/resume-all [what happened]` | After sleep, a network change (Wi-Fi ⇄ LAN, VPN) or an account switch | Finds what the disruption stopped and restarts it exactly as it was — no plan changes — then carries on |
 | `/finish-session [cleanup] [close] [force] [notes]` | Before you stop | Every open, un-done, un-cleaned or owed item, with a proposed action each — then `close` closes the session |
@@ -50,36 +50,43 @@ A mid-session orientation. It gathers, reports and stops — nothing is stopped,
 posted or messaged, and it does not resume work in the same turn, so you can redirect. It never
 pings another agent or session for status; those pings would interrupt them.
 
-Its **Running** group includes every process the session started that is still alive
+Its **Running now** section includes every process the session started that is still alive
 (`scripts/session-procs.sh`) — port-forwards, servers, background jobs — not just the ones the
 conversation remembers.
 
-It opens with three lines, then six groups (empty groups are left out, at most five lines each):
+It is built for coming back cold — typically to a session that ran on autopilot overnight, with
+hours of scrollback and parallel subagents. The report runs past → present → future → your move, so
+what needs you is the last thing on screen. Empty sections are left out; lists stay at five lines.
 
 ```
-Done: <1–3 lines>
-Now: <the step in progress, or "idle — waiting on you">
-Then: <what comes after>
+# Recap — <current topic>
+~11h · 3 topics (2 finished, 1 in progress) · 2 jobs running · 3 items need you
 
-Running (n):    started by this session, not yet handled — and how/where it runs
-Open (n):       agreed or asked for, not running, not done
-Missing:        needed for the goal, but nobody has asked yet
-Not planned:    descoped, deferred or rejected — things you might assume are happening
-Waiting on:     blocked on something outside both of you, and since when
-You:            only what you alone can do, verb first
+## Story so far          finished topics one line each (outcome, PR, version); current topic last
+## Current — <topic>     goal + checklist of its parts: ✓ done · ▸ in progress · ? needs you · ○ not started
+## Running now (n)       started by this session, not yet handled — and how/where it runs
+## Next steps            ordered steps of the current topic, each with what it waits on
+## Side topics & later   Found (bugs/risks/gaps noticed, not acted on) · Later · Parked · Not doing
+## Needs you (n)         every unanswered question, rewritten to stand alone
 
-→ Next: <one concrete action>
+Also: unpushed/uncommitted work · disk ≥ 50 MB · passed reminders
+
+→ Next: reply 1A 2A
 ```
 
-Each item lands in exactly one group. A blocker that is *you* goes under **You**, not **Waiting on**.
+**Needs you** is never truncated. Each item says what it is, why it came up, what it blocks and when
+it was asked, with lettered options and a recommended pick — answer with `1A 2B` without scrolling
+back. A choice the agent made because nobody answered shows as **Confirm**: what it did, the
+alternative, and the cost of undoing it. A short session collapses to a title, a few lines and
+`→ Next`.
 
-**Running** lines say *how* each thing runs, in a fixed vocabulary: `bg agent`, `bg bash`, `Monitor`,
+**Running now** lines say *how* each thing runs, in a fixed vocabulary: `bg agent`, `bg bash`, `Monitor`,
 `cron` / `wakeup` / `loop`, `workflow`, a cmux `workspace:N` or `pane surface:N` (with its
-report-back file, if it has one), or another `session`. State is one of `running`,
-`finished — result not handled`, `blocked: <why>`, `unknown`.
+report-back file, if it has one), or another `session`. State is one of `running <elapsed>`,
+`finished — result not read yet`, `blocked: <why>`, `unknown`.
 
-An optional focus argument narrows the middle groups; the header always
-appears.
+An optional focus argument narrows Story, Current and Next steps to that topic; the title, Needs you
+and Next always appear.
 
 ## `/session-pause`
 
