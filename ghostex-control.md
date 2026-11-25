@@ -33,12 +33,12 @@ This plugin gives Claude the verified recipes, the safety rules, and the traps w
 | Feature | Mechanism |
 |---|---|
 | Find yourself: environment, `agents whoami`, global refs | skill |
-| Start a shell that runs a command, with no `.zshrc` race | skill recipe (`create-session --input … --start`) |
-| Start an agent session, message it, read and wait on it | skill recipe |
+| Start a shell that runs a command (bare `create-session --start`, prompt wait, `send-text`) | skill recipe |
+| Start an agent session (`agents create`), message it, read and wait on it, close it | skill recipe |
 | Type into, read, wait on, rename, sleep, close and restore sessions | skill |
 | Answer keyboard-shortcut questions from the live hotkey list | skill (`ghostex settings hotkeys list`) |
 | Every CLI command with a risk class (read / state / UI / destructive / network) | `references/cli-reference.md`, loaded on demand |
-| Routing to the skills Ghostex bundles in the app | skill |
+| Routing to the guides Ghostex prints (`ghostex <area> guide`) | skill |
 
 No hooks, no scripts, no commands: the plugin is knowledge only.
 
@@ -51,13 +51,12 @@ No hooks, no scripts, no commands: the plugin is knowledge only.
 - Leave Ghostex's hooks, status line wrapper and settings files alone.
 - Never restart the app or gxserver to fix a delivery problem.
 
-## Why `create-session --input`, not "wait for the prompt, then type"
+## Ghostex 12: agents launch agents with `agents create`
 
-The main recipe hands the command to Ghostex instead of typing it. In zsh, Ghostex `eval`s that text
-once from the login shell's first `precmd` — after `.zshrc`, instant prompts and framework update
-questions are done — so nothing swallows the first characters, aliases work, and
-`claude "$(< prompt.md)"` passes a long prompt with no quoting trouble. Typing into a fresh shell is
-still documented, with a prompt wait, for when it is the only option.
+Since Ghostex 12.0.0, `create-session --input '<cmd>'` run from an agent session is refused ("Only
+your own devices can supply a raw launch plan or startup command."). The skill launches agents with
+Ghostex's own `ghostex agents create` and uses a bare `create-session --start` plus a prompt wait and
+`send-text` only for plain shell work, never to type an agent launcher around the refusal.
 
 ## Keyboard shortcuts
 
@@ -66,18 +65,19 @@ Ask "what's the shortcut for splitting a pane?" and Claude runs
 has focus) and answers from that, plus `ghostex guide hotkeys` for what each action does. The list
 is live, so it includes any key you rebound and never goes stale after a Ghostex update.
 
-## Works with Ghostex's own skills
+## Works with Ghostex's own guides
 
-Ghostex bundles skills in `/Applications/Ghostex.app/Contents/Resources/CLI/skills/`
-(`ghostex-cli`, `ghostex-agents`, `ghostex-orchestrator`, `ghostex-help`, browser and computer use,
-the board, visuals and more). This plugin does not copy them: its skill is the one Claude loads
-automatically, and it tells Claude which bundled skill file to read when a task goes deeper
-(multi-agent runs, coordinators, settings, browsers).
+Ghostex 12 no longer bundles skills; it prints guides that always match the installed version
+(`ghostex agent-guide`, `ghostex agents guide`, `ghostex coordinator guide`, `ghostex help guide`,
+`ghostex visual guide`, `ghostex board guide`, `ghostex secret guide`). This plugin does not copy
+them: its skill is the one Claude loads automatically, and it tells Claude which guide to read when a
+task goes deeper (multi-agent runs, coordinators, settings, browsers, secrets).
 
 ## Verified vs unverified
 
-Checked against Ghostex 10.40.0: the CLI help, the bundled skills, read-only commands on a live
-install, and the gxserver source. Behaviour not yet exercised live is marked **[unverified]** in
+Checked against Ghostex 12.0.0 (first written against 10.40.0): the CLI help, the built-in guides,
+read-only commands and an `agents create` → `agents close` round trip on a live install, and the
+gxserver source. Behaviour not yet exercised live is marked **[unverified]** in
 the skill.
 
 ## Uninstalling
