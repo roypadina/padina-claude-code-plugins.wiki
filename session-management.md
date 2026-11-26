@@ -157,7 +157,9 @@ PR` is an ordinary request, and a bare `close` anywhere else gets a yes/no quest
 `/finish-session` does what it is sure of without asking: it deletes this session's own leftovers
 (temp files, test resources, merged local branches it created; never anything under `~/ClaudWork`,
 never what you'd need to resume the session) and saves lessons learned to memory. It asks only about
-the rest. Reply `ignore 2` and that item is never raised again (kept in
+the rest. It also looks back over the session for routines likely to come up again elsewhere and
+proposes up to 3 of them as a new skill or slash command (or a patch to an existing one) — built
+only if you pick them. Reply `ignore 2` and that item is never raised again (kept in
 `~/.claude/session-management/finish-ignore.md`). `/finish-session close` closes right after the
 report, but only if nothing else is open — otherwise it shows the report and waits. `/finish-session force` (or
 `-f`) skips the report and every check.
