@@ -86,6 +86,12 @@ subject plus a Jira key, PR number or role, e.g. `RD-14189-linear-history` or `p
 with `agentctl name`, and end its reply with `Rename: /rename <name>`. Type that and the hook goes
 silent; it also copies your `/rename` name to agentctl, so there is one name everywhere.
 
+Inside [Ghostex](https://ghostex.dev) (agentctl 0.15.0+) there is nothing to type: Claude renames the
+session itself as the first step of that turn, with `ghostex rename-command` (the real `/rename`, plus
+the sidebar title) and `agentctl name`, and says `Renamed: <name>`. Ghostex waits for an open dialog
+to close before typing, but clears a half-typed message in the input box. If the command fails, Claude
+falls back to the `Rename:` line.
+
 It reads Claude Code's own session record (`~/.claude/sessions/<pid>.json`) and makes no network or
 model call. Once the session is renamed it prints nothing at all. On Claude Code builds that record
 `/rename`, the SessionStart hook leaves its own naming nudge out. An `agentctl` older than 0.14.0
