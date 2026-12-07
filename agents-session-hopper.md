@@ -33,6 +33,7 @@ CLAUDE_CONFIG_DIR=~/.claude-work claude plugin install agents-session-hopper@pad
 | "cancel the move" | `sessionhopper switch --cancel` (drops the pending move; `hold on` keeps the engine from queuing it again) |
 | "can sessions on other accounts message each other" | `sessionhopper doctor` (cross-account messaging line); `sessionhopper profiles share <profile>` turns it on |
 | "stay on this account" | `sessionhopper hold on` (and says that past 100% this can bill paid usage) |
+| "why did my 5-hour window start early?" | `sessionhopper warmup status` (warm-up plan and last sends; it never turns warm-up on or off unasked) |
 | "show the switch log" | `sessionhopper log -n 20` |
 
 When a moved session resumes with a `[sessionhopper]` message, Claude redoes the interrupted step,
