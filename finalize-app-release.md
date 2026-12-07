@@ -77,6 +77,20 @@ the wiki describe what the app does *now*?
 Public steps — push, tag, release, wiki, tap — run only when you asked for a release in that session.
 Anything net-new (making a repo public, a first cask, rewriting history) always asks first.
 
+## Guide + What's New (GuideKit)
+
+Each Mac app ships a short in-app **Guide** (a paged tour for new users) and **What's New** pages for upgraders, from
+one vendored kit in `references/guide-kit` (two Swift files, identical in every app, plus the app's own
+`GuideContent.swift`). Every page carries version stamps: an upgrade from version F to T shows each page stamped
+after F up to T, once, oldest first. Unreleased pages are stamped `NEXT` and get the version at the bump.
+
+- **State script**: GAPs on a leftover `NEXT`, a stamp above the version, a page changed since the last tag whose stamp
+  is not this version, and a CHANGELOG `Added`/`Changed` section with no page (unless `reviewedFor` names the
+  version); WARNs when an app's kit files differ from the canonical copy.
+- **`/finalize-app-release:guide-page`** drafts pages from the CHANGELOG (new page, update page, tour edit or no
+  page, your pick) and adopts the kit in an app that has none.
+- The review gate also checks the guide copy, every label in the pages, and the light and dark renders.
+
 ## "Already done"
 
 After a clean run, `release-state.sh <repo> --stamp` records the version and the repo, wiki and tap
