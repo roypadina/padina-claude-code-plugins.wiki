@@ -26,7 +26,8 @@ Needs git, bash/sed/awk, python3 (round report, stdlib only) and the app's test 
 | Feature | Mechanism |
 |---|---|
 | `/padina-qa:padina-qa <app> [resume\|status]`, or "QA <app>" | the lead's skill: phases, rules, resume, amend |
-| 7 agents | `qa-forensics`, `qa-architect`, `qa-implementer`, `qa-runner`, `qa-rnd-lead`, `qa-fixer`, `qa-reviewer` |
+| 8 agents | `qa-forensics`, `qa-architect`, `qa-implementer`, `qa-runner`, `qa-rnd-lead`, `qa-fixer`, `qa-reviewer`, `qa-checker` (independent check) |
+| A stale-skill stop at setup | `scripts/version-check.sh` (loaded version = installed version) |
 | A runner for the app, `Scripts/qa.sh fast\|full` | template copied into the app repo |
 | `QACase` with `knownBug(id) { }` | XCTest helper copied into the test targets |
 | A plan register, `docs/qa/test-plan.md` | format in `references/plan-format.md` |
@@ -47,12 +48,35 @@ No hooks, no MCP server.
    batches.
 4. **Tests** (sonnet, one batch per run, one local commit each). Open bugs go inside `knownBug`.
 5. **Full run + triage** (`qa-runs.sh` runs and decides; the lead triages; `qa-runner` diagnoses only what the
-   script flags).
+   script flags). Then **independent check A**: is each bug real and reachable, is each decision default backed
+   by field data, what did the plan miss (below).
 6. **Fix loop.** The R&D lead (opus) plans a few bug groups; one batched approval; the fixer (sonnet) fixes
    one group per run with a full regression run; the reviewer (opus) reviews each commit while the next fix
-   is written.
+   is written. Then **independent check B**: is each fix correct and complete for every field variant of its
+   incident; its findings are fixed before stabilising.
 7. **Stabilise** (10× fast, a load run, 1× full) and **report**: the round report (below), spend, and the
    decisions left to you (push/PR of the branch). Nothing is pushed by the plugin.
+
+## The independent check
+
+An agent outside the run's own chain (`qa-checker`) checks the run twice per round, blind first: the lead gives
+it a folder outside the run dir with the app source (no QA plan, no QA tests, no git history) and the raw field
+data. It writes its own findings, and only then gets the run's claims (bug list, decision table, fix plans,
+reviews) to judge: REAL / NOT REAL / TEST TOO NARROW per bug, DEFAULT SOUND / UNSOUND per decision,
+CORRECT / INCOMPLETE / WRONG per fix, plus the bugs nobody claimed. Its verdicts go into the ledger and the
+report. Why: in the SmartHiddenBar round such a check found a P1 and four more bugs the plan and the opus
+reviews missed, and two decision defaults with no field data behind them. Model: opus by default; fable only
+where the area profile allows it (Padina: Roy's OK for that run).
+
+The plan rules that came with it: a DECISION (or a GUARD that names cases) must be able to fail for the wrong
+case (`- Discriminates:`, proved once by mutation); a decision default that changes today's behaviour needs field
+data; reviewers check every field variant of an incident, not only the plan; only the lead allocates new IDs
+(`qa.sh` fails a duplicate). `qa.sh full` compiles the whole app (`build_app`, compile-only), so a fix outside
+the test package cannot slip through; apps not built by SwiftPM have a recipe in STACK.md.
+
+**On-screen checks** (anything that opens windows or menus, moves the pointer or takes focus on your Mac) are the
+plan layer `screen`. They are used only when no headless check can decide (a view rendered off-screen, a pure call,
+the app's state file), never run in `qa.sh` or the stabilise runs, and every run waits for your explicit OK.
 
 ## The round report
 
@@ -63,6 +87,11 @@ fix, product decisions, risks, manual checks) and runs:
 ```
 python3 <skill dir>/scripts/qa-report.py <run dir>/round.json --history <history dir>
 ```
+
+The page has five tabs (plain HTML/CSS, no script): **Summary** (verdict, counts, recommendation, bugs found and
+fixed, decisions, risks), **Tests** (by topic, collapsed rows), **Bugs & fixes** (one table: priority, root cause,
+fix commits, fixed in which round, review, independent check), **Test plan** (a compact table by topic; open a row
+for its steps) and **Evidence & runs**. An ID link anywhere opens the right tab.
 
 It adds the plan's steps and topics, the per-test results, failure messages and evidence the runs kept
 (`QA_KEEP_RESULTS`), and writes one HTML page per round plus `index.html`. Plain HTML, works offline, light and
@@ -116,7 +145,8 @@ DEFERRED), a test that produced no result, a plan label that no longer matches t
   area profile allows it (here: the first plan per app and batched fix approval, one agent at a time), with an
   opus planner when its limit is hit.
 - Plan once per app; later rounds amend it.
-- Every agent writes its output file as it goes. The ledger's "Next step" is always true, and a lead turn never
+- Every agent creates its output file before its first long read and appends each section when done (an account
+  move killed agents four times in one run). Agents override the app repo's CLAUDE.md: no push, no install build. The ledger's "Next step" is always true, and a lead turn never
   ends with an undispatched step. After a restart or account move, `/padina-qa:padina-qa <app> resume` picks up
   from the ledger and the worktree.
 
@@ -124,7 +154,7 @@ DEFERRED), a test that produced no result, a plan label that no longer matches t
 
 A Reeco twin is planned in the Reeco plugin marketplace. It will swap the area file and add its own stack folder;
 changes to one are checked against the other. The round report (0.2.0) is a port item for it, with Jira as the
-ticket link.
+ticket link; so is everything in 0.3.0 (independent check, `build_app`, version check, plan rules, report tabs).
 
 ## Uninstalling
 

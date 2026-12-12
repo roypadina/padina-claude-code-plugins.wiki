@@ -21,7 +21,7 @@ A [Claude Code](https://claude.com/claude-code) plugin marketplace. Small plugin
 | **[obsidian-vault-manager](obsidian-vault-manager)** | Keeps an Obsidian vault's structure under control: a structure note with a writers registry, a regenerable index, history-preserving moves, and reference fixes after a move | Python 3 and `grep` (git optional) |
 | **[mac-design](mac-design)** | Design, build and review native macOS UI (SwiftUI + AppKit) to Apple quality: 243 rules with IDs and version gates, plus a Review mode that returns one ranked fix list | nothing for the rules (`curl`, `jq`, `rg` for live checks and audits) |
 | **[ghostex-control](ghostex-control)** | Teaches Claude the Ghostex CLI — own session, new terminal and agent sessions, send, read, wait, close — safely, and answers Ghostex shortcut questions from the live hotkey list | macOS, [Ghostex](https://ghostex.dev), `jq` |
-| **[padina-qa](padina-qa)** | A QA loop for an app: forensics on real logs and reports, a scenario-ID test plan, suites with a strict coverage runner, then run → fix → review → re-test with regression and an HTML report per round; cheap worker agents, your session as QA lead | git, python3, the app's test toolchain (Swift/XCTest bundled) |
+| **[padina-qa](padina-qa)** | A QA loop for an app: forensics on real logs and reports, a scenario-ID test plan, suites with a strict coverage runner, then run → fix → review → re-test with regression, an independent blind check of bugs and fixes, and an HTML report per round; cheap worker agents, your session as QA lead | git, python3, the app's test toolchain (Swift/XCTest bundled) |
 
 ## Installing
 
@@ -51,7 +51,7 @@ A Claude Code plugin is a directory that can bundle any of:
 - **agents/** — specialised subagents
 
 Every plugin here but one uses skills. `agentctl-sessions` and `cmux-control` add commands and hooks
-on top; `espanso-control` and `recipe-research` add commands. `session-management` is commands only. `smart-compact` is a command plus hooks around one Python script. `finalize-app-release` is one skill with a bundled script. `padina-qa` is the one that bundles agent definitions (seven); `recipe-research` fans out ordinary
+on top; `espanso-control` and `recipe-research` add commands. `session-management` is commands only. `smart-compact` is a command plus hooks around one Python script. `finalize-app-release` is one skill with a bundled script. `padina-qa` is the one that bundles agent definitions (eight); `recipe-research` fans out ordinary
 general-purpose subagents at runtime instead.
 
 ## Contributing
