@@ -31,6 +31,7 @@ lines in about ten seconds. It only reads (plus `git fetch --tags`).
 | Area | Checks |
 |---|---|
 | Repo | clean tree, branch pushed (compared with the server), repo-local noreply commit email |
+| Parallel sessions | when the optional `app-work` registry CLI exists: GAP unless this session leads the app's release (no other session working or leading) |
 | Version | finds the source of truth (`package.json`, `*.xcconfig`, package script, `Info.plist`, pbxproj), tag exists, commits since the tag |
 | Release | latest GitHub release = source version, its asset names |
 | Tap | cask/formula version, cask `url` asset + sha256 = the release asset, tap README row, tap working copy **and** brew's clone = the server |
