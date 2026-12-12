@@ -18,7 +18,7 @@ one file, `skills/padina-qa/references/area-padina.md`; edit that for yours.
 /plugin install padina-qa@padina
 ```
 
-Needs git, bash/sed/awk and the app's test toolchain. The bundled stack is Swift/XCTest (`swift test`).
+Needs git, bash/sed/awk, python3 (round report, stdlib only) and the app's test toolchain. The bundled stack is Swift/XCTest (`swift test`).
 
 ## What you get
 
@@ -29,6 +29,7 @@ Needs git, bash/sed/awk and the app's test toolchain. The bundled stack is Swift
 | A runner for the app, `Scripts/qa.sh fast\|full` | template copied into the app repo |
 | `QACase` with `knownBug(id) { }` | XCTest helper copied into the test targets |
 | A plan register, `docs/qa/test-plan.md` | format in `references/plan-format.md` |
+| An HTML report after every round + an index across rounds | `scripts/qa-report.py`, format in `references/report-format.md` |
 
 No hooks, no MCP server.
 
@@ -47,8 +48,35 @@ No hooks, no MCP server.
 6. **Fix loop.** The R&D lead (opus) plans a few bug groups; one batched approval; the fixer (sonnet) fixes
    one group per run with a full regression run; the reviewer (opus) reviews each commit while the next fix
    is written.
-7. **Stabilise** (10× fast, a load run, 1× full) and **report**: counts, bugs found/fixed/open, the PD table,
-   spend, and the decisions left to you (push/PR of the branch). Nothing is pushed by the plugin.
+7. **Stabilise** (10× fast, a load run, 1× full) and **report**: the round report (below), spend, and the
+   decisions left to you (push/PR of the branch). Nothing is pushed by the plugin.
+
+## The round report
+
+A round is one pass of run → fix → re-test (the first run on an app, or a later amendment run). After each one the
+lead writes a small `round.json` (verdict before and after, recommendation, bugs with a one-line root cause and
+fix, product decisions, risks, manual checks) and runs:
+
+```
+python3 <skill dir>/scripts/qa-report.py <run dir>/round.json --history <history dir>
+```
+
+It adds the plan's steps and the per-test results and failure messages the runner kept (`QA_KEEP_RESULTS`), and
+writes one self-contained HTML page per round plus `index.html`. Plain HTML, works offline, light and dark.
+
+- **Verdict:** before and after the round — too buggy / not ready / ready for beta / ready for real users /
+  stable — and a recommendation: keep testing, back to dev (architecture, code or workflows), ready for beta,
+  ready for GA. The script computes the highest level the results allow (any fail or flake or open P0 → not
+  ready; open P1 or an unverified fix → beta; open P2, open decisions or gaps → real users) and refuses a
+  higher judgement.
+- **Results** before vs after, **exit criteria**, changes to the plan, residual risks, not covered, manual checks.
+- **Tests:** one collapsible row per scenario, problems first. A row opens to the plan's Given/When/Then steps
+  with their result and evidence (failure message with file:line, logs, screenshots), the bug and its ticket
+  link, root cause, fix, commits, review, and whether a later round fixed it.
+- **Index:** every round's verdict, each scenario's history across rounds, bugs across rounds.
+
+Step results are derived from the test result: Then steps carry it, Given/When show "ran". Home paths, tokens
+and emails are scrubbed, and a page that still contains one is not written.
 
 ## Honest tests: `knownBug` and the runner
 
@@ -85,7 +113,8 @@ DEFERRED), a test that produced no result, a plan label that no longer matches t
 ## Twin
 
 A Reeco twin is planned in the Reeco plugin marketplace. It will swap the area file and add its own stack folder;
-changes to one are checked against the other.
+changes to one are checked against the other. The round report (0.2.0) is a port item for it, with Jira as the
+ticket link.
 
 ## Uninstalling
 
