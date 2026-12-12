@@ -6,7 +6,8 @@ first, a plan with IDs, tests that stay honest about open bugs, a review gate on
 disk.
 
 This plugin runs that loop. Your session is the **QA lead**: it keeps the context and a ledger on disk and
-decides. Seven agents do the work: haiku and sonnet workers, opus for forensics, planning and review.
+decides. Scripts run the tests and decide pass/fail; seven agents do the rest: sonnet workers, opus for forensics,
+planning and review.
 
 Built for Roy's setup (his Mac apps, ClaudWork folders, AgentsSessionHopper). Everything specific to it is in
 one file, `skills/padina-qa/references/area-padina.md`; edit that for yours.
@@ -29,6 +30,7 @@ Needs git, bash/sed/awk, python3 (round report, stdlib only) and the app's test 
 | A runner for the app, `Scripts/qa.sh fast\|full` | template copied into the app repo |
 | `QACase` with `knownBug(id) { }` | XCTest helper copied into the test targets |
 | A plan register, `docs/qa/test-plan.md` | format in `references/plan-format.md` |
+| Agentless repeat runs (GREEN/RED, flakes) | `scripts/qa-runs.sh` |
 | An HTML report after every round + an index across rounds | `scripts/qa-report.py`, format in `references/report-format.md` |
 
 No hooks, no MCP server.
@@ -44,7 +46,8 @@ No hooks, no MCP server.
    DECISION (asserts a recommended product default) / CONTRACT / DEFERRED, a product-decision table, and
    batches.
 4. **Tests** (sonnet, one batch per run, one local commit each). Open bugs go inside `knownBug`.
-5. **Full run + triage** (haiku runs, the lead triages).
+5. **Full run + triage** (`qa-runs.sh` runs and decides; the lead triages; `qa-runner` diagnoses only what the
+   script flags).
 6. **Fix loop.** The R&D lead (opus) plans a few bug groups; one batched approval; the fixer (sonnet) fixes
    one group per run with a full regression run; the reviewer (opus) reviews each commit while the next fix
    is written.
@@ -61,8 +64,9 @@ fix, product decisions, risks, manual checks) and runs:
 python3 <skill dir>/scripts/qa-report.py <run dir>/round.json --history <history dir>
 ```
 
-It adds the plan's steps and the per-test results and failure messages the runner kept (`QA_KEEP_RESULTS`), and
-writes one self-contained HTML page per round plus `index.html`. Plain HTML, works offline, light and dark.
+It adds the plan's steps and topics, the per-test results, failure messages and evidence the runs kept
+(`QA_KEEP_RESULTS`), and writes one HTML page per round plus `index.html`. Plain HTML, works offline, light and
+dark; evidence files sit next to the page (scrubbed, capped, kept for the last 5 rounds).
 
 - **Verdict:** before and after the round — too buggy / not ready / ready for beta / ready for real users /
   stable — and a recommendation: keep testing, back to dev (architecture, code or workflows), ready for beta,
@@ -70,13 +74,19 @@ writes one self-contained HTML page per round plus `index.html`. Plain HTML, wor
   ready; open P1 or an unverified fix → beta; open P2, open decisions or gaps → real users) and refuses a
   higher judgement.
 - **Results** before vs after, **exit criteria**, changes to the plan, residual risks, not covered, manual checks.
-- **Tests:** one collapsible row per scenario, problems first. A row opens to the plan's Given/When/Then steps
-  with their result and evidence (failure message with file:line, logs, screenshots), the bug and its ticket
-  link, root cause, fix, commits, review, and whether a later round fixed it.
+- **Tests by topic**, in plain words: a status badge (icon + word), the scenario name, priority and how it runs
+  (automated, agent-inspected, manual). A row opens to what was checked and what happened, a step table
+  (step, expected, actual, result) with each step's evidence, the bug (cause, fix, ticket) and collapsed
+  technical details.
+- **Evidence for every test, PASS and FAIL:** inputs, outputs, screenshots of sandboxed UI, timings, and per run
+  the command and commit (variable names only, never values).
+- **Test plan** of that round by topic, every ID linked to it, each scenario linked to the test that implements it.
 - **Index:** every round's verdict, each scenario's history across rounds, bugs across rounds.
 
-Step results are derived from the test result: Then steps carry it, Given/When show "ran". Home paths, tokens
-and emails are scrubbed, and a page that still contains one is not written.
+Scripts decide pass/fail; agents only inspect (a red run or a flake to diagnose, an `agent`-layer check to
+judge). Step results come from the test result, never invented. Home paths, tokens and emails are scrubbed, and a
+page that still contains one is not written. A run made before the report existed can be imported
+(`"import": true`, summary-only logs, "not recorded" verdicts).
 
 ## Honest tests: `knownBug` and the runner
 
@@ -102,7 +112,7 @@ DEFERRED), a test that produced no result, a plan label that no longer matches t
 
 ## Staying cheap and surviving restarts
 
-- `model` is passed on every dispatch: haiku runs, sonnet writes, opus plans and reviews. Fable only where the
+- `model` is passed on every dispatch: scripts run the tests, sonnet writes and diagnoses, opus plans and reviews. Fable only where the
   area profile allows it (here: the first plan per app and batched fix approval, one agent at a time), with an
   opus planner when its limit is hit.
 - Plan once per app; later rounds amend it.
