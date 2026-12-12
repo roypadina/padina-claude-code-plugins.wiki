@@ -92,6 +92,10 @@ The page has five tabs (plain HTML/CSS, no script): **Summary** (verdict, counts
 fixed, decisions, risks), **Tests** (by topic, collapsed rows), **Bugs & fixes** (one table: priority, root cause,
 fix commits, fixed in which round, review, independent check), **Test plan** (a compact table by topic; open a row
 for its steps) and **Evidence & runs**. An ID link anywhere opens the right tab.
+The Tests tab filters by status, priority, how it runs, topic and text and sorts by topic, problems first, priority,
+ID or name (a small inline script; the filter is kept in the URL, and without script everything shows). Test source
+links go to GitHub only once the commit is pushed; before that they open the local file ("local, not pushed yet").
+Run details and evidence files show as readable tables and text, with the raw file one click away.
 
 It adds the plan's steps and topics, the per-test results, failure messages and evidence the runs kept
 (`QA_KEEP_RESULTS`), and writes one HTML page per round plus `index.html`. Plain HTML, works offline, light and
