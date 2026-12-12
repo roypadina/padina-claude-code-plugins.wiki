@@ -18,6 +18,7 @@
 - [obsidian-vault-manager](obsidian-vault-manager)
 - [mac-design](mac-design)
 - [ghostex-control](ghostex-control)
+- [padina-qa](padina-qa)
 
 [Repository](https://github.com/roypadina/padina-claude-code-plugins)
 
