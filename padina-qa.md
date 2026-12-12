@@ -56,21 +56,21 @@ No hooks, no MCP server.
 XFAIL and the run stays green. The day the bug is fixed it is XPASS and the run fails, so the wrapper must be
 removed and the plan label flipped. Nobody edits an assertion to match a label.
 
-`Scripts/qa.sh` clears the session's environment, gives the tests a temp sandbox and prints one line per
+`Scripts/qa.sh` removes the agent session's variables from the environment, gives the tests a temp sandbox and prints one line per
 result kind:
 
 ```
-QA fast: 48 scenario tests in 1m12s (test command exit 0)
+QA fast: 52 scenario tests in 1m12s (test command exit 0)
   PASS      31
   XFAIL     12 Q-02 Q-03 J-01 …  (open bugs: still failing as expected)
   XPASS      0   (fixed: remove the knownBug wrapper, flip the plan label)
   FAIL       0
   SKIP       5 …
-  coverage: 52/53 plan IDs have a test; missing: none; orphans: none
+  coverage: 52/53 plan IDs have a test; missing: none; orphans: none; deferred: Q-09
 ```
 
 It exits 1 on any FAIL or XPASS, a test ID that is not in the plan, or a plan ID with no test (unless it is
-DEFERRED).
+DEFERRED), a test that produced no result, a plan label that no longer matches the result, or (in `full`) any SKIP.
 
 ## Staying cheap and surviving restarts
 
@@ -84,7 +84,7 @@ DEFERRED).
 
 ## Twin
 
-A Reeco twin is planned in the Reeco plugin marketplace. It will swap the area file and adds its own stack folder;
+A Reeco twin is planned in the Reeco plugin marketplace. It will swap the area file and add its own stack folder;
 changes to one are checked against the other.
 
 ## Uninstalling
