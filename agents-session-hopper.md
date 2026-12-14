@@ -31,6 +31,8 @@ CLAUDE_CONFIG_DIR=~/.claude-work claude plugin install agents-session-hopper@pad
 | "switch account", "move to work" | `sessionhopper switch [work]`, then ends its turn so the move lands |
 | "move right now" | `sessionhopper switch --now` (only on an explicit ask) |
 | "cancel the move" | `sessionhopper switch --cancel` (drops the pending move; `hold on` keeps the engine from queuing it again) |
+| "sessionhopper uses a lot of memory", a "High memory use" alert | `sessionhopper doctor` (its memory line lists the sessions whose `sessionhopper` process holds too much, each with its resume command; restart those sessions. AgentsSessionHopper 1.31+) |
+| "why is this account never picked" | `sessionhopper status` (an account on weekly hold reads "Held: weekly 92% ≥ 90% · resets …") |
 | "can sessions on other accounts message each other" | `sessionhopper doctor` (cross-account messaging line); `sessionhopper profiles share <profile>` turns it on |
 | "stay on this account" | `sessionhopper hold on` (and says that past 100% this can bill paid usage) |
 | "why did my 5-hour window start early?" | `sessionhopper warmup status` (warm-up plan and last sends; it never turns warm-up on or off unasked) |
