@@ -34,7 +34,10 @@ Needs git, bash/sed/awk, python3 (round report, stdlib only) and the app's test 
 | Agentless repeat runs (GREEN/RED, flakes) | `scripts/qa-runs.sh` |
 | An HTML report after every round + an index across rounds | `scripts/qa-report.py`, format in `references/report-format.md` |
 
-No hooks, no MCP server.
+One `SessionStart` hook, no MCP server. Agents run the loop themselves: after they finish a code change in one of
+your apps and before a PR, QA hand-off or release, or when asked to QA, test or bug-hunt an app. The skill description
+and the hook say so; a run an agent starts keeps every gate of one you start (read-only forensics, no prod writes,
+approvals, on-screen OKs), and a step that needs you is asked in the chat.
 
 ## The loop
 
