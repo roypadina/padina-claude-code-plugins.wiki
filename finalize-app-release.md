@@ -72,7 +72,9 @@ the wiki describe what the app does *now*?
 6. **Local install** — a Sparkle app updates itself: you click Check for Updates → Install Update, or
    Claude runs the update with your OK (it quits and relaunches the app). Other apps are upgraded from
    the tap (or the app's own dev build where its permissions need that), quarantine cleared, relaunched
-   from `/Applications`. Version checked either way.
+   from `/Applications`. Version checked either way. A Mac running a local pending build of the app
+   (`pending-release`, build number `<last build>.<N>`) gets the release the same way; afterwards the local
+   `pending-release` branch is reset, and rebuilt when main already moved on.
 7. **Wrap-up** — memory note, temp-file cleanup (asks first), stamp, a report table.
 
 Public steps — push, tag, release, wiki, tap — run only when you asked for a release in that session.
