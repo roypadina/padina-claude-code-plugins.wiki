@@ -137,6 +137,14 @@ caches, re-fetchable downloads, clones whose work is pushed — is `clean` and b
 delete; it is never deleted without your pick. Size never pauses work: while working, Claude notes each item ≥ 50 MB in a per-session
 ledger (`~/.claude/session-management/big-files/<session-id>.md`), and every ledger entry shows up here. `/session-recap` shows a one-line disk total too.
 
+It also checks every ticket or task the session worked on (Jira, Linear, GitHub, Notion, todo apps —
+whatever tool is loaded): is there a comment saying what was done and what is left, and is the state
+right (Done / In review / In progress)? Each gap is an open item (`ABC-123: comment + move to In review
+→ update`). And it gives every leftover future step exactly one home — an Agent Reminders reminder
+that resumes this session, a calendar event, a todo task or a ticket — from the tools that exist,
+following your CLAUDE.md routing rules (`later: re-check the deploy (Fri) → agent reminder`). A
+leftover with no home yet is marked `!`.
+
 It acts only on the items you pick, then reports each as done / skipped / failed. Message text
 (chat, email, comments) is drafted only for the items you pick, and sent only after you approve it.
 
@@ -150,7 +158,7 @@ PR` is an ordinary request, and a bare `close` anywhere else gets a yes/no quest
    close would kill or orphan: something still running (background shell or agent, port-forward,
    server, monitor, loop), a lesson not yet saved, an unsent draft, uncommitted work in a worktree
    the session created. Unpushed commits stay on disk, so they don't block.
-2. `agentctl done` — skipped if `agentctl` is not installed.
+2. `claudwork done` marks the session done — skipped if `~/.claude/bin/claudwork` is not there.
 3. Closes this cmux pane (or the workspace, if this pane is its only one), or this Ghostex session —
    the last thing it does, since it ends the session. Elsewhere it tells you to close the window yourself.
 
