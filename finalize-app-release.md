@@ -89,9 +89,11 @@ after F up to T, once, oldest first. Unreleased pages are stamped `NEXT` and get
 
 - **State script**: GAPs on a leftover `NEXT`, a stamp above the version, a page changed since the last tag whose stamp
   is not this version, and a CHANGELOG `Added`/`Changed` section with no page (unless `reviewedFor` names the
-  version); WARNs when an app's kit files differ from the canonical copy.
+  version), and a CHANGELOG `Fixed` section whose fixes are not on the rolling `fixes` What's New page stamped
+  with the version (unless `fixesReviewedFor` names it); WARNs when an app's kit files differ from the canonical copy.
 - **`/finalize-app-release:guide-page`** drafts pages from the CHANGELOG (new page, update page, tour edit or no
-  page, your pick) and adopts the kit in an app that has none.
+  page, your pick), always lists the version's user-facing fixes on the "Fixes in this update" page, and
+  adopts the kit in an app that has none.
 - The review gate also checks the guide copy, every label in the pages, and the light and dark renders.
 
 ## "Already done"
