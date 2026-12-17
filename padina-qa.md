@@ -150,6 +150,10 @@ DEFERRED), a test that produced no result, a plan label that no longer matches t
 
 - `model` is passed on every dispatch: scripts run the tests, sonnet does everything after one opus sizing call. Fable only when you say yes for that run (default off), one agent at a time.
 - Plan once per app; later rounds amend it.
+- Each app keeps a QA history (`history.jsonl` next to its round reports, one line per QA decision, release and
+  bug that escaped to users). The sizer reads it: an area with a recent escape gets one level more, an area with
+  3 clean rounds one level less (never below `full` for data, permission, security, money or concurrency changes),
+  and commits a round already covered are not QA'd again. A diff with no code skips without the sizer.
 - Every agent creates its output file before its first long read and appends each section when done (an account
   move killed agents four times in one run). Agents override the app repo's CLAUDE.md: no push, no install build. The ledger's "Next step" is always true, and a lead turn never
   ends with an undispatched step. After a restart or account move, `/padina-qa:padina-qa <app> resume` picks up

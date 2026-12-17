@@ -49,6 +49,13 @@ lines in about ten seconds. It only reads (plus `git fetch --tags`).
 Claude works through what the script flagged, plus what a script can't judge — does the README and
 the wiki describe what the app does *now*?
 
+**Release size first.** Claude reads the diff since the last tag and the app's QA history (kept by `padina-qa`).
+Commits no QA round covered go through `padina-qa`, which picks the QA level itself. A small patch release (only
+fixes, ≤150 source lines in ≤5 files, no data, permission, security, money or concurrency code, no README, media,
+popup or Guide change) skips the Opus tip review, the fable review gate (a short self-check instead), the demo
+re-render and site prose. CHANGELOG, signed build, release notes, tap, Sparkle feed, site version and the local
+install always run. At the end the release, and each shipped bug it fixes, is appended to the QA history.
+
 1. **Code** — build and tests green, committed and pushed (PR + CI on protected repos).
 2. **Docs** — CHANGELOG entry (created once from past release notes if missing), README, wiki pages
    and sidebar, other docs; stale version strings fixed; opaque screenshots.
