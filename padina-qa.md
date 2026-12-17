@@ -6,8 +6,8 @@ first, a plan with IDs, tests that stay honest about open bugs, a review gate on
 disk.
 
 This plugin runs that loop. Your session is the **QA lead**: it keeps the context and a ledger on disk and
-decides. Scripts run the tests and decide pass/fail; seven agents do the rest: sonnet workers, opus for forensics,
-planning and review.
+decides. Scripts run the tests and decide pass/fail; a first opus call sizes the QA
+(skip for docs and one-liners, light for a small change, full for the whole loop) and sonnet agents do the rest.
 
 Built for Roy's setup (his Mac apps, ClaudWork folders, AgentsSessionHopper). Everything specific to it is in
 one file, `skills/padina-qa/references/area-padina.md`; edit that for yours.
@@ -26,7 +26,7 @@ Needs git, bash/sed/awk, python3 (round report, stdlib only) and the app's test 
 | Feature | Mechanism |
 |---|---|
 | `/padina-qa:padina-qa <app> [resume\|status]`, or "QA <app>" | the lead's skill: phases, rules, resume, amend |
-| 8 agents | `qa-forensics`, `qa-architect`, `qa-implementer`, `qa-runner`, `qa-rnd-lead`, `qa-fixer`, `qa-reviewer`, `qa-checker` (independent check) |
+| 9 agents | `qa-sizer` (opus, picks the QA level), `qa-forensics`, `qa-architect`, `qa-implementer`, `qa-runner`, `qa-rnd-lead`, `qa-fixer`, `qa-reviewer`, `qa-checker` (independent check) |
 | A stale-skill stop at setup | `scripts/version-check.sh` (loaded version = installed version) |
 | A runner for the app, `Scripts/qa.sh fast\|full` | template copied into the app repo |
 | `QACase` with `knownBug(id) { }` | XCTest helper copied into the test targets |
@@ -43,9 +43,9 @@ approvals, on-screen OKs), and a step that needs you is asked in the chat.
 
 1. **Setup + baseline.** A worktree on a local `qa/<topic>` branch; the existing tests run first, so new
    failures are told apart from old ones.
-2. **Forensics** (opus, read-only). Logs, crash reports, in-app bug reports, the changelog and git history,
+2. **Forensics** (sonnet, read-only; not run at light). Logs, crash reports, in-app bug reports, the changelog and git history,
    grouped into bug classes with counts, examples and file:line.
-3. **Test plan** (opus; fable within the area's grant). One header line per scenario:
+3. **Test plan** (sonnet; fable only if you say yes for the run). One header line per scenario:
    `#### Q-02 | P0 | it | XFAIL-C | <title>`, with labels GUARD / XFAIL-C (confirmed bug) / XFAIL-S (suspected) /
    DECISION (asserts a recommended product default) / CONTRACT / DEFERRED, a product-decision table, and
    batches.
@@ -53,8 +53,8 @@ approvals, on-screen OKs), and a step that needs you is asked in the chat.
 5. **Full run + triage** (`qa-runs.sh` runs and decides; the lead triages; `qa-runner` diagnoses only what the
    script flags). Then **independent check A**: is each bug real and reachable, is each decision default backed
    by field data, what did the plan miss (below).
-6. **Fix loop.** The R&D lead (opus) plans a few bug groups; one batched approval; the fixer (sonnet) fixes
-   one group per run with a full regression run; the reviewer (opus) reviews each commit while the next fix
+6. **Fix loop.** The R&D lead (sonnet) plans a few bug groups; one batched approval; the fixer (sonnet) fixes
+   one group per run with a full regression run; the reviewer (sonnet) reviews each commit while the next fix
    is written. Then **independent check B**: is each fix correct and complete for every field variant of its
    incident; its findings are fixed before stabilising.
 7. **Stabilise** (10× fast, a load run, 1× full) and **report**: the round report (below), spend, and the
@@ -68,8 +68,8 @@ data. It writes its own findings, and only then gets the run's claims (bug list,
 reviews) to judge: REAL / NOT REAL / TEST TOO NARROW per bug, DEFAULT SOUND / UNSOUND per decision,
 CORRECT / INCOMPLETE / WRONG per fix, plus the bugs nobody claimed. Its verdicts go into the ledger and the
 report. Why: in the SmartHiddenBar round such a check found a P1 and four more bugs the plan and the opus
-reviews missed, and two decision defaults with no field data behind them. Model: opus by default; fable only
-where the area profile allows it (Padina: Roy's OK for that run).
+reviews missed, and two decision defaults with no field data behind them. Model: sonnet by default; fable only
+on your yes for that run.
 
 The plan rules that came with it: a DECISION (or a GUARD that names cases) must be able to fail for the wrong
 case (`- Discriminates:`, proved once by mutation); a decision default that changes today's behaviour needs field
@@ -148,9 +148,7 @@ DEFERRED), a test that produced no result, a plan label that no longer matches t
 
 ## Staying cheap and surviving restarts
 
-- `model` is passed on every dispatch: scripts run the tests, sonnet writes and diagnoses, opus plans and reviews. Fable only where the
-  area profile allows it (here: the first plan per app and batched fix approval, one agent at a time), with an
-  opus planner when its limit is hit.
+- `model` is passed on every dispatch: scripts run the tests, sonnet does everything after one opus sizing call. Fable only when you say yes for that run (default off), one agent at a time.
 - Plan once per app; later rounds amend it.
 - Every agent creates its output file before its first long read and appends each section when done (an account
   move killed agents four times in one run). Agents override the app repo's CLAUDE.md: no push, no install build. The ledger's "Next step" is always true, and a lead turn never
