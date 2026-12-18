@@ -39,6 +39,7 @@ lines in about ten seconds. It only reads (plus `git fetch --tags`).
 | Wiki | initialised on GitHub, cloned locally, committed, pushed, changed since the release |
 | Ko-fi (public repos) | README badge + `## Support`, `FUNDING.yml`, wiki sidebar/footer/Home, a Ko-fi link in the app source |
 | Local install | `/Applications` copy is the source version (a Sparkle app: update it in the app), not quarantined, one copy running from `/Applications` |
+| Usage-data settings | apps with the anonymous daily usage report: `GAP` on a settings-snapshot key the relay would reject (it drops the whole report), `INFO` for keys new since the last tag, `WARN` when settings UI arrived but the snapshot did not change; no usage code → `INFO` |
 | Support popup | lists the in-app Ko-fi tip popup (`SupportPrompt*`) as INFO, a reminder for the Opus review |
 | Screenshots | README, wiki and site images with transparent areas behind content (their text vanishes in GitHub dark mode); writes a dark preview to look at |
 | Sparkle | an app whose feed is the latest release's `appcast.xml` has that asset; an app with `SUPublicEDKey` has an EdDSA-signed top `appcast.xml` item |
@@ -62,6 +63,9 @@ install always run. At the end the release, and each shipped bug it fixes, is ap
    **Demo** — a new app gets a short rendered demo (README GIF + site video, from the kit in
    `references/demo-kit/`); a release that changes the UI it shows re-renders it; removed or replaced
    media is deleted everywhere.
+   **Usage-data settings** — every setting added or changed in the version goes into the usage report's settings
+   snapshot (booleans, choices and count ranges only, never free text, names, paths, URLs or ids), onto the relay's
+   allow-list, and into the README Privacy text. Small releases keep this step.
    **Support popup** — apps with the in-app Ko-fi tip popup: on every version one Opus reviewer asks
    whether a change would bring in more tips. Any proposed change waits for your OK; `NO CHANGE` lets the
    release continue.
