@@ -31,7 +31,7 @@ stop that closes the session when you say `close`.
 | `/session-recap [focus]` | Mid-session | Coming back cold: story so far, what is running, next steps, side findings, and every question waiting on you |
 | `/session-pause [sleep] [now \| 3m]` | Before a reboot, shutdown or sleep | Brings every background agent, shell, Monitor, cron, loop and Workflow to a safe stop without losing work, records how to restart each, says when it is safe |
 | `/resume-all [what happened]` | After sleep, a network change (Wi-Fi ⇄ LAN, VPN) or an account switch | Finds what the disruption stopped and restarts it exactly as it was — no plan changes — then carries on |
-| `/finish-session [cleanup] [close] [force] [notes]` | Before you stop | Every open, un-done, un-cleaned or owed item, with a proposed action each — then `close` closes the session |
+| `/finish-session [autorun \| force] [close] [notes]` | Before you stop | Every open, un-done, un-cleaned or owed item, with a proposed action each — then `close` closes the session. `autorun` does it all alone while you are away |
 
 Plain slash commands plus a few scripts, and one hook: a `UserPromptSubmit` hook that, when your
 whole reply is a close (`close`, `close it`, `1,3 then close` — not `close the PR`), hands Claude
@@ -172,6 +172,35 @@ only if you pick them. Reply `ignore 2` and that item is never raised again (kep
 report, but only if nothing else is open — otherwise it shows the report and waits. `/finish-session force` (or
 `-f`) skips the report and every check.
 
+### Nobody watching: `/finish-session autorun`
+
+Use `autorun` when the work is over and you are away: it asks nothing, cleans up, decides, records
+its decisions and closes. Use `force` to park a session as it is and resume it later: it closes at
+once and cleans nothing.
+
+- **Cleans** only what the session made and nothing needs any more: temp files, regenerable data,
+  processes it started, its own obsolete reminders, merged branches (local and remote) and worktrees.
+- **Branches and worktrees** go through `scripts/autorun-clean.py`, one at a time. It proves that
+  this session made the thing (or handled its PR), that it is merged (squash merges through the
+  merged GitHub PR), clean and fully pushed. What it cannot prove, it keeps. No `--force`, no shared
+  or protected branches, no forks, nobody else's PR.
+- **Unclear items** go to at most one subagent on the model you set; still unsure means keep.
+- **Never** merges, publishes, deploys or pushes new work to finish something.
+- **Stays open** only when closing would lose work, while a push / deploy / migration does not
+  finish, or for an irreversible decision that is yours.
+
+Optional settings in `~/.claude/session-management/autorun.json`:
+
+```json
+{ "notify_command": "~/bin/notify-me", "decision_model": "opus" }
+```
+
+`notify_command` gets the title as its last argument and the text on stdin, at most once per run and
+only when a decision is worth knowing. Without it the decisions are in the final message. Every run
+is recorded in `~/.claude/session-management/autorun/<session-id>.md`. Outside cmux and Ghostex it
+cannot close the window, says so and ends. It needs `python3`, and a permission mode that does not
+prompt.
+
 **It never closes someone else's pane.** It finds its own pane by `$CMUX_SURFACE_ID` and then
 confirms it: that pane's tty must sit on the session's own process chain, so an environment
 variable leaked from another pane can't aim it elsewhere. It never trusts `$CMUX_WORKSPACE_ID`
@@ -190,4 +219,5 @@ exactly one listed session. Ghostex can bring a closed session back from its clo
 /plugin uninstall session-management@padina
 ```
 
-Nothing to clean up — the commands keep no state of their own.
+Left behind, delete it if you like: `~/.claude/session-management/` (ignore list, big-files ledgers,
+autorun settings and records).
